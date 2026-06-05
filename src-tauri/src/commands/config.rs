@@ -303,7 +303,7 @@ pub async fn get_official_providers() -> Result<Vec<OfficialProvider>, String> {
             docs_url: Some("https://docs.openclaw.ai/providers/anthropic".to_string()),
             suggested_models: vec![
                 SuggestedModel {
-                    id: "claude-opus-4-6-20260205".to_string(),
+                    id: "claude-opus-4-6".to_string(),
                     name: "Claude Opus 4.6".to_string(),
                     description: Some("Flagship 2026 model with 1M context".to_string()),
                     context_window: Some(1000000),
@@ -311,7 +311,7 @@ pub async fn get_official_providers() -> Result<Vec<OfficialProvider>, String> {
                     recommended: true,
                 },
                 SuggestedModel {
-                    id: "claude-sonnet-4-6-20260205".to_string(),
+                    id: "claude-sonnet-4-6".to_string(),
                     name: "Claude Sonnet 4.6".to_string(),
                     description: Some("Fast & intelligent 2026 model".to_string()),
                     context_window: Some(1000000),
@@ -331,16 +331,16 @@ pub async fn get_official_providers() -> Result<Vec<OfficialProvider>, String> {
             docs_url: Some("https://docs.openclaw.ai/providers/openai".to_string()),
             suggested_models: vec![
                 SuggestedModel {
-                    id: "gpt-5.4".to_string(),
-                    name: "GPT-5.4".to_string(),
+                    id: "gpt-5.2".to_string(),
+                    name: "GPT-5.2".to_string(),
                     description: Some("2026 Frontier Multimodal Model".to_string()),
                     context_window: Some(200000),
                     max_tokens: Some(8192),
                     recommended: true,
                 },
                 SuggestedModel {
-                    id: "gpt-5.4-pro".to_string(),
-                    name: "GPT-5.4 Pro".to_string(),
+                    id: "gpt-5-mini".to_string(),
+                    name: "GPT-5 Mini".to_string(),
                     description: Some("Highest capacity 2026 professional model".to_string()),
                     context_window: Some(200000),
                     max_tokens: Some(8192),
@@ -360,7 +360,7 @@ pub async fn get_official_providers() -> Result<Vec<OfficialProvider>, String> {
             id: "moonshot".to_string(),
             name: "Moonshot".to_string(),
             icon: "🌙".to_string(),
-            default_base_url: Some("https://api.moonshot.cn/v1".to_string()),
+            default_base_url: Some("https://api.moonshot.ai/v1".to_string()),
             api_type: "openai-completions".to_string(),
             requires_api_key: true,
             default_api_key: None,
@@ -471,7 +471,7 @@ pub async fn get_official_providers() -> Result<Vec<OfficialProvider>, String> {
             docs_url: Some("https://docs.openclaw.ai/providers/minimax".to_string()),
             suggested_models: vec![
                 SuggestedModel {
-                    id: "minimax-m2.5".to_string(),
+                    id: "MiniMax-M2.5".to_string(),
                     name: "MiniMax M2.5".to_string(),
                     description: Some("Latest 2026 Flagship Model".to_string()),
                     context_window: Some(200000),
@@ -535,6 +535,7 @@ pub async fn get_official_providers() -> Result<Vec<OfficialProvider>, String> {
                     recommended: true,
                 },
                 SuggestedModel {
+                    // OpenRouter uses its own model ID format; this differs from native OpenAI IDs
                     id: "openai/gpt-5.4".to_string(),
                     name: "GPT-5.4".to_string(),
                     description: Some("Access via OpenRouter".to_string()),
@@ -555,16 +556,16 @@ pub async fn get_official_providers() -> Result<Vec<OfficialProvider>, String> {
             docs_url: Some("https://ai.google.dev/gemini-api/docs/openai".to_string()),
             suggested_models: vec![
                 SuggestedModel {
-                    id: "gemini-3.1-pro".to_string(),
-                    name: "Gemini 3.1 Pro".to_string(),
+                    id: "gemini-3-pro-preview".to_string(),
+                    name: "Gemini 3 Pro".to_string(),
                     description: Some("Major upgrade to core reasoning & Deep Think".to_string()),
                     context_window: Some(2000000),
                     max_tokens: Some(8192),
                     recommended: true,
                 },
                 SuggestedModel {
-                    id: "gemini-3.1-flash-lite".to_string(),
-                    name: "Gemini 3.1 Flash-Lite".to_string(),
+                    id: "gemini-3-flash-preview".to_string(),
+                    name: "Gemini 3 Flash".to_string(),
                     description: Some("High-volume, frontier-class speed".to_string()),
                     context_window: Some(1048576),
                     max_tokens: Some(8192),
@@ -3769,7 +3770,7 @@ pub async fn get_gateway_config() -> Result<GatewayConfig, String> {
     let port = config.pointer("/gateway/port")
         .and_then(|v| v.as_u64())
         .map(|v| v as u16)
-        .unwrap_or(3000);
+        .unwrap_or(18789);
 
     let log_level = config.pointer("/manager/log_level")
         .and_then(|v| v.as_str())

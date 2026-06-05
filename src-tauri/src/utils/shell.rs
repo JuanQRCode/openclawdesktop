@@ -412,6 +412,20 @@ pub fn run_openclaw(args: &[&str]) -> Result<String, String> {
 /// Default Gateway Token (fallback only)
 pub const DEFAULT_GATEWAY_TOKEN: &str = "openclaw-desktop-local-token";
 
+/// Read gateway port from openclaw.json config. Falls back to 18789.
+fn get_gateway_port_from_config() -> u16 {
+    let config_path = platform::get_config_file_path();
+    if let Ok(content) = file::read_file(&config_path) {
+        let content = content.strip_prefix('\u{FEFF}').unwrap_or(&content);
+        if let Ok(config) = serde_json::from_str::<serde_json::Value>(content) {
+            if let Some(port) = config.pointer("/gateway/port").and_then(|v| v.as_u64()) {
+                return port as u16;
+            }
+        }
+    }
+    18789
+}
+
 /// Read the actual gateway auth token from openclaw.json config.
 /// If no token exists (fresh install), generates one and saves it to config.
 /// Falls back to DEFAULT_GATEWAY_TOKEN only if config is completely unreadable.
@@ -483,11 +497,17 @@ fn get_gateway_token_from_config() -> String {
     if config["gateway"].get("mode").is_none() {
         config["gateway"]["mode"] = serde_json::json!("local");
     }
-    // Allow Control UI to connect with token-only auth (skip device pairing for local manager)
-    if config["gateway"].get("controlUi").is_none() {
-        config["gateway"]["controlUi"] = serde_json::json!({});
+    // Only allow insecure auth (token-only, skip device pairing) when gateway is
+    // bound to loopback. For LAN/tailnet/custom binds, require proper device pairing.
+    let bind_mode = config.pointer("/gateway/bind")
+        .and_then(|v| v.as_str())
+        .unwrap_or("loopback");
+    if bind_mode == "loopback" || bind_mode == "local" {
+        if config["gateway"].get("controlUi").is_none() {
+            config["gateway"]["controlUi"] = serde_json::json!({});
+        }
+        config["gateway"]["controlUi"]["allowInsecureAuth"] = serde_json::json!(true);
     }
-    config["gateway"]["controlUi"]["allowInsecureAuth"] = serde_json::json!(true);
 
     // Save config
     if let Ok(content) = serde_json::to_string_pretty(&config) {
@@ -557,17 +577,19 @@ pub fn spawn_openclaw_gateway() -> io::Result<()> {
     let extended_path = get_extended_path();
     info!("[Shell] Extended PATH: {}", extended_path);
     
-    // On Windows, .cmd files can be executed directly by Command::new
-    // Set environment variable OPENCLAW_GATEWAY_TOKEN so all subcommands can use it automatically
+    let gateway_port = get_gateway_port_from_config();
+    let port_str = gateway_port.to_string();
+    info!("[Shell] Gateway port from config: {}", gateway_port);
+
     let mut cmd = if platform::is_windows() && openclaw_path.ends_with(".cmd") {
         info!("[Shell] Windows mode: executing .cmd directly");
         let mut c = Command::new(&openclaw_path);
-        c.args(["gateway", "run", "--port", "18789"]);
+        c.args(["gateway", "run", "--port", &port_str]);
         c
     } else {
         info!("[Shell] Unix/Direct mode: executing directly");
         let mut c = Command::new(&openclaw_path);
-        c.args(["gateway", "run", "--port", "18789"]);
+        c.args(["gateway", "run", "--port", &port_str]);
         c
     };
     

@@ -158,11 +158,17 @@ pub async fn start_service() -> Result<String, String> {
     }
     info!("[Service] openclaw path: {:?}", openclaw_path);
 
-    // Clear any processes squatting on the port (e.g. svchost.exe)
+    // Clear OpenClaw processes squatting on the port; skip non-OpenClaw processes
     let squatter_pids = find_all_port_pids(SERVICE_PORT);
     if !squatter_pids.is_empty() {
-        info!("[Service] Found {} process(es) on port {}, killing...", squatter_pids.len(), SERVICE_PORT);
+        info!("[Service] Found {} process(es) on port {}, checking identity...", squatter_pids.len(), SERVICE_PORT);
+        let mut killed_any = false;
         for pid in &squatter_pids {
+            if !is_openclaw_process(pid) {
+                warn!("[Service] PID {} on port {} is not an OpenClaw process, skipping", pid, SERVICE_PORT);
+                continue;
+            }
+            info!("[Service] Killing OpenClaw process PID {}...", pid);
             #[cfg(windows)]
             {
                 let mut cmd = Command::new("taskkill");
@@ -174,9 +180,11 @@ pub async fn start_service() -> Result<String, String> {
             {
                 let _ = Command::new("kill").args(["-9", &pid.to_string()]).output();
             }
+            killed_any = true;
         }
-        // Wait for port to free up
-        std::thread::sleep(std::time::Duration::from_millis(1500));
+        if killed_any {
+            std::thread::sleep(std::time::Duration::from_millis(1500));
+        }
     }
 
     // Start gateway in background
@@ -392,7 +400,48 @@ pub async fn get_logs(lines: Option<u32>) -> Result<Vec<String>, String> {
     }
 }
 
-/// Kill ALL processes using port 18789
+/// Check if a PID belongs to an OpenClaw-related process.
+/// First checks process name (comm), then full command line (args) for "openclaw".
+fn is_openclaw_process(pid: &u32) -> bool {
+    #[cfg(unix)]
+    {
+        // Check process name first
+        if let Ok(output) = Command::new("ps")
+            .args(["-p", &pid.to_string(), "-o", "comm="])
+            .output()
+        {
+            let name = String::from_utf8_lossy(&output.stdout).trim().to_lowercase();
+            if name.contains("openclaw") {
+                return true;
+            }
+            // For node/npx processes, verify the full command line mentions openclaw
+            if name.contains("node") || name.contains("npx") || name.contains("npm") {
+                if let Ok(args_output) = Command::new("ps")
+                    .args(["-p", &pid.to_string(), "-o", "args="])
+                    .output()
+                {
+                    let args = String::from_utf8_lossy(&args_output.stdout).to_lowercase();
+                    return args.contains("openclaw");
+                }
+                return true; // Fall back to permissive if args check fails
+            }
+        }
+    }
+    #[cfg(windows)]
+    {
+        let mut cmd = Command::new("tasklist");
+        cmd.args(["/FI", &format!("PID eq {}", pid), "/FO", "CSV", "/V"]);
+        cmd.creation_flags(CREATE_NO_WINDOW);
+        if let Ok(output) = cmd.output() {
+            let info = String::from_utf8_lossy(&output.stdout).to_lowercase();
+            return info.contains("node") || info.contains("openclaw") || info.contains("npx") || info.contains("npm");
+        }
+    }
+    false
+}
+
+/// Kill ALL OpenClaw-related processes using the service port.
+/// Verifies process identity before killing to avoid terminating unrelated services.
 #[command]
 pub async fn kill_all_port_processes() -> Result<String, String> {
     info!("[Service] Kill All: Finding all processes on port {}...", SERVICE_PORT);
@@ -401,15 +450,22 @@ pub async fn kill_all_port_processes() -> Result<String, String> {
 
     if pids.is_empty() {
         info!("[Service] Kill All: No processes found on port {}", SERVICE_PORT);
-        return Ok("No processes found on port 18789".to_string());
+        return Ok(format!("No processes found on port {}", SERVICE_PORT));
     }
 
     info!("[Service] Kill All: Found {} process(es): {:?}", pids.len(), pids);
 
     let mut killed = 0u32;
     let mut failed = 0u32;
+    let mut skipped = 0u32;
 
     for pid in &pids {
+        if !is_openclaw_process(pid) {
+            warn!("[Service] Kill All: PID {} is not an OpenClaw process, skipping", pid);
+            skipped += 1;
+            continue;
+        }
+
         info!("[Service] Kill All: Killing PID {}...", pid);
 
         #[cfg(windows)]
@@ -455,10 +511,12 @@ pub async fn kill_all_port_processes() -> Result<String, String> {
         }
     }
 
-    let msg = if failed == 0 {
-        format!("Killed {} process(es) on port 18789", killed)
+    let msg = if skipped > 0 {
+        format!("Killed {}, failed {}, skipped {} non-OpenClaw process(es) on port {}", killed, failed, skipped, SERVICE_PORT)
+    } else if failed == 0 {
+        format!("Killed {} process(es) on port {}", killed, SERVICE_PORT)
     } else {
-        format!("Killed {}, failed to kill {} process(es) on port 18789", killed, failed)
+        format!("Killed {}, failed to kill {} process(es) on port {}", killed, failed, SERVICE_PORT)
     };
 
     info!("[Service] Kill All: {}", msg);

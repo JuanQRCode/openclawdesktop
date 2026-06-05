@@ -16,7 +16,7 @@ const pageTitles: Record<PageType, { title: string; description: string }> = {
   channels: { title: 'Message Channels', description: 'Configure Telegram, Discord, Lark, etc.' },
   agents: { title: 'Agent Routing', description: 'Manage agents and binding rules' },
 
-  logs: { title: 'Application Logs', description: 'View Manager application console logs' },
+  logs: { title: 'Application Logs', description: 'View application console logs' },
   settings: { title: 'Settings', description: 'Identity configuration and advanced options' },
 };
 

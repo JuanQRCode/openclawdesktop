@@ -1,11 +1,11 @@
-# 🚀 OpenClaw Manager — Setup Guide
+# OpenClaw Desktop — Setup Guide
 
 ## For End Users (Download Release)
 
 If you downloaded a release build (`.msi`, `.exe`, `.dmg`, or `.AppImage`), just **open the app** — the built-in **Setup Wizard** will automatically:
 
 1. ✅ Detect your operating system
-2. ✅ Check for **Node.js** (>= 18) and **Git**
+2. ✅ Check for **Node.js** (>= 22) and **Git**
 3. ✅ One-click install any missing prerequisites
 4. ✅ Install **OpenClaw** and initialize configuration
 
@@ -19,14 +19,14 @@ No terminal required.
 
 | Requirement | Version | Download |
 |-------------|---------|----------|
-| **Node.js** | >= 18.0 | [nodejs.org](https://nodejs.org/) |
+| **Node.js** | >= 22.0 | [nodejs.org](https://nodejs.org/) |
 | **Rust** | >= 1.70 | [rustup.rs](https://rustup.rs/) |
 | **Git** | Latest | [git-scm.com](https://git-scm.com/) |
 
 > [!TIP]
 > Verify installations:
 > ```bash
-> node --version    # Should print v18.x or higher
+> node --version    # Should print v22.x or higher
 > rustc --version   # Should print 1.70 or higher
 > git --version
 > ```
@@ -71,8 +71,8 @@ sudo dnf install webkit2gtk4.1-devel openssl-devel curl wget file libxdo-devel
 ### Step 1 — Clone the Repository
 
 ```bash
-git clone https://github.com/MrFadiAi/openclaw-one-click-installer.git
-cd openclaw-one-click-installer
+git clone https://github.com/JuanQRCode/openclawdesktop.git
+cd openclawdesktop
 ```
 
 ### Step 2 — Install Dependencies
@@ -162,7 +162,7 @@ Download and install the [WebView2 Evergreen Runtime](https://developer.microsof
 
 ### macOS "Damaged, cannot be opened"
 ```bash
-xattr -cr /Applications/OpenClaw\ Manager.app
+xattr -cr "/Applications/OpenClaw Desktop.app"
 ```
 
 Or go to **System Preferences** > **Privacy & Security** → click **Open Anyway**.

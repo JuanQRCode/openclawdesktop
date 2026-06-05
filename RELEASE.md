@@ -28,7 +28,7 @@ git push origin vX.Y.Z
 
 ## Where to find the release
 
-👉 https://github.com/MrFadiAi/openclaw-one-click-installer/releases
+https://github.com/JuanQRCode/openclawdesktop/releases
 
 Builds take **~10–15 minutes**. You can watch progress in the **Actions** tab.
 

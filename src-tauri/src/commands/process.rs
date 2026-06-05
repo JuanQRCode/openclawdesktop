@@ -70,15 +70,31 @@ pub struct SecureVersionInfo {
     pub is_secure: bool,
 }
 
-/// Check if current OpenClaw version is secure (>= 2026.1.29)
+/// Parse YYYY.M.DD version string into comparable tuple
+fn parse_version(v: &str) -> Option<(u32, u32, u32)> {
+    let parts: Vec<&str> = v.split('.').collect();
+    if parts.len() >= 3 {
+        Some((
+            parts[0].parse().ok()?,
+            parts[1].parse().ok()?,
+            parts[2].parse().ok()?,
+        ))
+    } else {
+        None
+    }
+}
+
+/// Check if current OpenClaw version is secure (>= 2026.2.25)
 #[command]
 pub async fn check_secure_version() -> Result<SecureVersionInfo, String> {
     info!("[Process Check] Checking OpenClaw version security...");
     match shell::run_openclaw(&["--version"]) {
         Ok(version) => {
             let v = version.trim().to_string();
-            // Basic string comparison assuming YYYY.M.D format
-            let is_secure = v >= "2026.1.29".to_string();
+            let is_secure = match (parse_version(&v), parse_version("2026.2.25")) {
+                (Some(current), Some(minimum)) => current >= minimum,
+                _ => false,
+            };
             
             info!("[Process Check] Version: {}, Secure: {}", v, is_secure);
             Ok(SecureVersionInfo {
@@ -88,7 +104,6 @@ pub async fn check_secure_version() -> Result<SecureVersionInfo, String> {
         },
         Err(e) => {
             debug!("[Process Check] Failed to get version for security check: {}", e);
-            // If we can't get version, assume insecure or handle error
             Err(e)
         },
     }

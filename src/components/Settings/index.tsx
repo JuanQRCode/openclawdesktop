@@ -104,7 +104,7 @@ export function Settings({ onEnvironmentChange }: SettingsProps) {
   const [webConfig, setWebConfig] = useState<WebConfig>({ brave_api_key: null });
   const [compaction, setCompaction] = useState<CompactionConfig>({ enabled: false, threshold: null, context_pruning: false, max_context_messages: null });
   const [workspace, setWorkspace] = useState<WorkspaceConfig>({ workspace: null, timezone: null, time_format: null, skip_bootstrap: false, bootstrap_max_chars: null });
-  const [gateway, setGateway] = useState<GatewayConfig>({ port: 3000, log_level: 'info' });
+  const [gateway, setGateway] = useState<GatewayConfig>({ port: 18789, log_level: 'info' });
   const [subagentDefaults, setSubagentDefaults] = useState<SubagentDefaults>({ max_spawn_depth: null, max_children_per_agent: null, max_concurrent: null, attachments_enabled: null, attachments_max_total_bytes: null });
   const [toolsProfile, setToolsProfile] = useState<string>('messaging');
   const [pdfConfig, setPdfConfig] = useState<PdfConfig>({ max_pages: null, max_bytes_mb: null });
@@ -240,7 +240,7 @@ export function Settings({ onEnvironmentChange }: SettingsProps) {
 
       if (path) {
         await invoke('import_config', { path });
-        alert('Configuration imported successfully! Please restart the manager to apply all changes.');
+        alert('Configuration imported successfully! Please restart the app to apply all changes.');
         // Reload settings to reflect changes
         window.location.reload();
       }
@@ -498,7 +498,7 @@ export function Settings({ onEnvironmentChange }: SettingsProps) {
               <input
                 type="number"
                 value={gateway.port}
-                onChange={e => setGateway({ ...gateway, port: parseInt(e.target.value) || 3000 })}
+                onChange={e => setGateway({ ...gateway, port: parseInt(e.target.value) || 18789 })}
                 className="input-base"
               />
               <p className="text-xs text-yellow-500/80 mt-1 flex items-center gap-1">
@@ -805,7 +805,7 @@ export function Settings({ onEnvironmentChange }: SettingsProps) {
                 )}
                 <div className="flex-1">
                   <p className="text-sm text-gray-800">{managerChecking ? 'Checking...' : 'Check for Updates'}</p>
-                  <p className="text-xs text-gray-500">Check GitHub for the latest Manager version</p>
+                  <p className="text-xs text-gray-500">Check GitHub for the latest Desktop version</p>
                 </div>
               </button>
             )}

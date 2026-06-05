@@ -27,7 +27,7 @@ Each bot is a separate Telegram account in OpenClaw. You add both bots to the sa
 
 ## Step 2: Add Bot Accounts in Channels
 
-1. Open **OpenClaw Manager** → **Channels** → **Telegram**
+1. Open **OpenClaw Desktop** → **Channels** → **Telegram**
 2. Scroll down to **Bot Accounts** section
 3. Click **+ Add Bot**:
    - Account ID: `researchbot`

@@ -487,7 +487,7 @@ function App() {
                     <>
                       <div className="flex justify-between items-center pr-4">
                         <p className="text-sm font-medium text-white">
-                          New version available: Manager v{managerUpdateVersion}
+                          New version available: Desktop v{managerUpdateVersion}
                         </p>
                         {managerUpdating && (
                           <span className="text-xs text-white/80">{managerUpdateProgress}%</span>
