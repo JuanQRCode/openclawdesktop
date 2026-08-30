@@ -71,6 +71,7 @@ pub struct AgentModelConfig {
 
 /// Model configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct ModelsConfig {
     /// Provider configuration mapping
     #[serde(default)]
@@ -79,6 +80,7 @@ pub struct ModelsConfig {
 
 /// Provider configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[allow(dead_code)]
 pub struct ProviderConfig {
     /// API URL
     #[serde(rename = "baseUrl")]
@@ -133,6 +135,7 @@ pub struct ModelCostConfig {
 
 /// Gateway configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct GatewayConfig {
     /// Mode: local or cloud
     #[serde(default)]
@@ -144,6 +147,7 @@ pub struct GatewayConfig {
 
 /// Gateway authentication configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct GatewayAuthConfig {
     #[serde(default)]
     pub mode: Option<String>,
@@ -153,6 +157,7 @@ pub struct GatewayAuthConfig {
 
 /// Plugin configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct PluginsConfig {
     #[serde(default)]
     pub allow: Vec<String>,
@@ -188,6 +193,7 @@ fn default_mcp_enabled() -> bool {
 
 /// Metadata configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct MetaConfig {
     #[serde(rename = "lastTouchedAt", default)]
     pub last_touched_at: Option<String>,
@@ -329,6 +335,7 @@ pub struct ChannelConfig {
 
 /// Environment variable configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[allow(dead_code)]
 pub struct EnvConfig {
     pub key: String,
     pub value: String,

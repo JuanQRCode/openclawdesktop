@@ -208,6 +208,7 @@ pub fn run_powershell_output(script: &str) -> Result<String, String> {
 
 /// Cross-platform script command execution
 /// Uses cmd.exe on Windows (avoid PowerShell execution policy issues)
+#[allow(dead_code)]
 pub fn run_script_output(script: &str) -> Result<String, String> {
     if platform::is_windows() {
         run_cmd_output(script)
@@ -217,6 +218,7 @@ pub fn run_script_output(script: &str) -> Result<String, String> {
 }
 
 /// Execute command in background (do not wait for result)
+#[allow(dead_code)]
 pub fn spawn_background(script: &str) -> io::Result<()> {
     if platform::is_windows() {
         let mut cmd = Command::new("cmd");
