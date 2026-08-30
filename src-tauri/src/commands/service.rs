@@ -2,7 +2,7 @@ use crate::models::ServiceStatus;
 use crate::utils::shell;
 use tauri::command;
 use std::process::Command;
-use log::{info, warn, debug, error};
+use log::{info, warn, error};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::Duration;
@@ -211,7 +211,7 @@ pub async fn start_service() -> Result<String, String> {
     info!("[Service] Verifying gateway health...");
     std::thread::sleep(std::time::Duration::from_secs(2));
     let health_ok = shell::run_openclaw(&["gateway", "health", "--timeout", "5000"]).is_ok();
-    let pid = check_port_listening(SERVICE_PORT);
+    let _ = check_port_listening(SERVICE_PORT);
 
     if health_ok {
         info!("[Service] Gateway is healthy!");

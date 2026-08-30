@@ -17,6 +17,7 @@ pub fn write_file(path: &str, content: &str) -> io::Result<()> {
 }
 
 /// 追加文件内容
+#[allow(dead_code)]
 pub fn append_file(path: &str, content: &str) -> io::Result<()> {
     use std::fs::OpenOptions;
     use std::io::Write;
@@ -35,6 +36,7 @@ pub fn file_exists(path: &str) -> bool {
 }
 
 /// 读取文件最后 N 行
+#[allow(dead_code)]
 pub fn read_last_lines(path: &str, n: usize) -> io::Result<Vec<String>> {
     let file = fs::File::open(path)?;
     let reader = BufReader::new(file);

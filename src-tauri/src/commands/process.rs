@@ -111,6 +111,7 @@ pub async fn check_secure_version() -> Result<SecureVersionInfo, String> {
 
 /// Get Node.js version
 #[command]
+#[allow(dead_code)]
 pub async fn get_node_version() -> Result<Option<String>, String> {
     info!("[Process Check] Getting Node.js version...");
     if !shell::command_exists("node") {

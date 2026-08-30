@@ -32,6 +32,7 @@ pub struct EnvironmentStatus {
 
 /// Installation progress
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[allow(dead_code)]
 pub struct InstallProgress {
     pub step: String,
     pub progress: u8,

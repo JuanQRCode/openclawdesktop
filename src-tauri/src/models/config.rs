@@ -3,6 +3,7 @@ use std::collections::HashMap;
 
 /// OpenClaw complete configuration - corresponds to openclaw.json structure
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct OpenClawConfig {
     /// Agent configuration
     #[serde(default)]
@@ -29,6 +30,7 @@ pub struct OpenClawConfig {
 
 /// Agent configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct AgentsConfig {
     /// Default configuration
     #[serde(default)]
@@ -37,6 +39,7 @@ pub struct AgentsConfig {
 
 /// Agent default configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct AgentDefaults {
     /// Model configuration
     #[serde(default)]
@@ -63,6 +66,7 @@ pub struct AgentDefaults {
 
 /// Agent model configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct AgentModelConfig {
     /// Primary model (format: provider/model-id)
     #[serde(default)]
@@ -71,6 +75,7 @@ pub struct AgentModelConfig {
 
 /// Model configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct ModelsConfig {
     /// Provider configuration mapping
     #[serde(default)]
@@ -79,6 +84,7 @@ pub struct ModelsConfig {
 
 /// Provider configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[allow(dead_code)]
 pub struct ProviderConfig {
     /// API URL
     #[serde(rename = "baseUrl")]
@@ -133,6 +139,7 @@ pub struct ModelCostConfig {
 
 /// Gateway configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct GatewayConfig {
     /// Mode: local or cloud
     #[serde(default)]
@@ -144,6 +151,7 @@ pub struct GatewayConfig {
 
 /// Gateway authentication configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct GatewayAuthConfig {
     #[serde(default)]
     pub mode: Option<String>,
@@ -153,6 +161,7 @@ pub struct GatewayAuthConfig {
 
 /// Plugin configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct PluginsConfig {
     #[serde(default)]
     pub allow: Vec<String>,
@@ -188,6 +197,7 @@ fn default_mcp_enabled() -> bool {
 
 /// Metadata configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct MetaConfig {
     #[serde(rename = "lastTouchedAt", default)]
     pub last_touched_at: Option<String>,
@@ -329,6 +339,7 @@ pub struct ChannelConfig {
 
 /// Environment variable configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[allow(dead_code)]
 pub struct EnvConfig {
     pub key: String,
     pub value: String,

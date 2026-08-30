@@ -4,7 +4,7 @@ use std::process::Command;
 #[cfg(target_os = "windows")]
 use std::os::windows::process::CommandExt;
 use tauri::command;
-use log::{info, error, debug};
+use log::{info, error};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Skill {
@@ -75,7 +75,7 @@ pub async fn get_skills() -> Result<Vec<Skill>, String> {
 }
 
 fn create_command(program: &str) -> Command {
-    let mut cmd = Command::new(program);
+    let cmd = Command::new(program);
     #[cfg(target_os = "windows")]
     cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
     cmd
