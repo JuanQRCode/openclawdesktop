@@ -3,6 +3,7 @@ use std::collections::HashMap;
 
 /// OpenClaw complete configuration - corresponds to openclaw.json structure
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct OpenClawConfig {
     /// Agent configuration
     #[serde(default)]
@@ -29,6 +30,7 @@ pub struct OpenClawConfig {
 
 /// Agent configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct AgentsConfig {
     /// Default configuration
     #[serde(default)]
@@ -37,6 +39,7 @@ pub struct AgentsConfig {
 
 /// Agent default configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct AgentDefaults {
     /// Model configuration
     #[serde(default)]
@@ -63,6 +66,7 @@ pub struct AgentDefaults {
 
 /// Agent model configuration
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[allow(dead_code)]
 pub struct AgentModelConfig {
     /// Primary model (format: provider/model-id)
     #[serde(default)]

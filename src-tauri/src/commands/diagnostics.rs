@@ -481,6 +481,7 @@ pub async fn test_channel(channel_type: String) -> Result<ChannelTestResult, Str
 
 /// Send test message to channel
 #[command]
+#[allow(dead_code)]
 pub async fn send_test_message(channel_type: String, target: String) -> Result<ChannelTestResult, String> {
     let timestamp = chrono::Local::now().format("%Y-%m-%d %H:%M:%S");
     let message = format!("🤖 OpenClaw Test Message\n\n✅ Connection successful!\n⏰ {}", timestamp);
